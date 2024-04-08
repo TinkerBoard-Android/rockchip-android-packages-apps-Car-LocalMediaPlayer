@@ -24,7 +24,10 @@ import android.net.Uri;
 
 public class Utils {
     static final String[] PERMISSIONS = {
-        android.Manifest.permission.READ_EXTERNAL_STORAGE
+        android.Manifest.permission.READ_MEDIA_AUDIO,
+        android.Manifest.permission.READ_MEDIA_VIDEO,
+        android.Manifest.permission.READ_MEDIA_IMAGES,
+        // android.Manifest.permission.READ_EXTERNAL_STORAGE
     };
 
     static final String ERROR_RESOLUTION_ACTION_INTENT =

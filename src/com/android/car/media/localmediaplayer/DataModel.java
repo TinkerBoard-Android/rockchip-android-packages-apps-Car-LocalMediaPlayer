@@ -338,7 +338,7 @@ public class DataModel {
             for (Uri uri : mUris) {
                 try {
                     cursor = mResolver.query(uri, mColumns, mWhereClause, mWhereArgs, null);
-                    if (cursor != null) {
+                    if (cursor != null && cursor.getCount() > 0) {
                         int keyColumn = cursor.getColumnIndex(mKeyColumn);
                         int titleColumn = cursor.getColumnIndex(mTitleColumn);
                         int pathColumn = cursor.getColumnIndex(AudioColumns.DATA);
@@ -347,7 +347,7 @@ public class DataModel {
                             subtitleColumn = cursor.getColumnIndex(mSubtitleColumn);
                         }
 
-                        while (cursor.moveToNext()) {
+                        while (cursor.moveToNext() && (cursor.getString(keyColumn) != null)) {
                             Bundle path = new Bundle();
                             if (pathColumn != -1) {
                                 path.putString(PATH_KEY, cursor.getString(pathColumn));
